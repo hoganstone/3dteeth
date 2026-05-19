@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>3Dteeth — Engineering Handoff</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #ffffff; --bg-2: #f4f6f9; --line: rgba(15,20,30,0.1);
+  --fg: #0c1320; --fg-dim: #4b5566; --fg-mute: #7b8597;
+  --accent: #00bfa0;
+  --ff-display: "Space Grotesk", "Noto Sans TC", system-ui;
+  --ff-body: "IBM Plex Sans", "Noto Sans TC", system-ui;
+  --ff-mono: "JetBrains Mono", ui-monospace, Menlo;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--ff-body); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 56px 32px 96px; }
+h1, h2, h3, h4 { font-family: var(--ff-display); letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+h1 { font-size: 44px; }
+h2 { font-size: 28px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); padding-bottom: 8px; }
+h3 { font-size: 18px; margin-top: 28px; margin-bottom: 8px; }
+p, ul, ol { margin: 10px 0; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+code, kbd { font-family: var(--ff-mono); font-size: 0.88em; background: var(--bg-2); padding: 2px 6px; border-radius: 4px; }
+pre { font-family: var(--ff-mono); font-size: 12.5px; background: #0d141d; color: #c8d3e6; padding: 18px 20px; border-radius: 12px; overflow-x: auto; line-height: 1.6; }
+pre .k { color: #ff7ab2; } pre .s { color: #4cf0d6; } pre .c { color: #7b8597; font-style: italic; } pre .n { color: #ffd35a; }
+.meta { display: grid; grid-template-columns: 160px 1fr; gap: 8px 22px; font-size: 13.5px; padding: 18px 0; border-bottom: 1px solid var(--line); margin-top: 24px; }
+.meta b { color: var(--fg-mute); font-weight: 500; font-family: var(--ff-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.eyebrow { font-family: var(--ff-mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+.tbl th, .tbl td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { background: var(--bg-2); font-weight: 600; font-size: 12px; font-family: var(--ff-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg-mute); }
+.tbl .mono { font-family: var(--ff-mono); font-size: 12.5px; }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 14px; }
+.sw { padding: 14px; border-radius: 12px; border: 1px solid var(--line); font-family: var(--ff-mono); font-size: 12px; }
+.sw .chip { display: block; width: 100%; height: 56px; border-radius: 8px; margin-bottom: 8px; border: 1px solid rgba(0,0,0,0.06); }
+.tokens { background: var(--bg-2); border-radius: 12px; padding: 18px 22px; font-family: var(--ff-mono); font-size: 13px; line-height: 1.8; }
+.tokens span { color: var(--accent); }
+.callout { background: #f0f9f6; border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 8px; margin: 16px 0; font-size: 14px; }
+.api { border: 1px solid var(--line); border-radius: 12px; margin: 14px 0; overflow: hidden; }
+.api-hd { display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+.api-hd .verb { font-family: var(--ff-mono); font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; color: white; }
+.api-hd .v-get { background: #1f6feb; } .api-hd .v-post { background: #00a08e; } .api-hd .v-put { background: #ff8a3d; } .api-hd .v-del { background: #d63a4a; }
+.api-hd .path { font-family: var(--ff-mono); font-size: 13px; }
+.api-bd { padding: 14px 16px; }
+.api-bd p { margin: 0 0 8px; font-size: 13.5px; color: var(--fg-dim); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--bg-2); font-family: var(--ff-mono); font-size: 11.5px; color: var(--fg-mute); }
+.tag.req { background: #ffeaea; color: #b8273a; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">// HANDOFF SPEC · v1.0 · 2026/05/19</div>
+  <h1 style="margin-top: 10px;">3Dteeth — 工程交付文件</h1>
+  <p style="color: var(--fg-dim); font-size: 17px; max-width: 720px;">數位植牙 / 3D 列印牙模平台 · 含病患端與診所 B2B 後台。本文件提供前端設計規格、資料模型、與 ASP.NET（.NET 6 / .NET Framework 4.x）後端 API 介面，給工程實作參考。</p>
+
+  <div class="meta">
+    <b>Tech stack (frontend)</b><span>HTML5 · CSS3 · React 18 · 視覺原型。生產可移轉至 Razor / Blazor / React + Web API。</span>
+    <b>Tech stack (backend)</b><span>C# · ASP.NET MVC 5 (.NET Framework 4.8) 或 ASP.NET Core 6 · Entity Framework · MS SQL Server 2019+</span>
+    <b>檔案處理</b><span>口掃 .STL / .PLY / .OBJ — Azure Blob Storage 或 AWS S3，最大 200MB/檔</span>
+    <b>合規</b><span>HIPAA · 個資法 · ISO 13485 : 2016 · FDA QSR 820 · TFDA 製造字 第 005623 號</span>
+    <b>瀏覽器支援</b><span>Chrome 110+ · Safari 16+ · Edge 110+ · iOS Safari 16+</span>
+    <b>i18n</b><span>zh-Hant（主）· en-US。文字皆於 <code>src/i18n.jsx</code> 集中管理。</span>
+  </div>
+
+  <h2>1. 設計系統 Tokens</h2>
+  <p>視覺基於 CSS variables，可於 <code>styles.css</code> 找到。tweaks 即時改 <code>--accent</code>、<code>--radius</code>、<code>data-mode</code>。</p>
+
+  <h3>色彩</h3>
+  <div class="swatches">
+    <div class="sw"><span class="chip" style="background:#07090d"></span>--bg<br>#07090d</div>
+    <div class="sw"><span class="chip" style="background:#0b0f15"></span>--bg-1<br>#0b0f15</div>
+    <div class="sw"><span class="chip" style="background:#11161f"></span>--bg-2<br>#11161f</div>
+    <div class="sw"><span class="chip" style="background:#4cf0d6"></span>--accent<br>#4cf0d6</div>
+    <div class="sw"><span class="chip" style="background:#6aa8ff"></span>--accent-2<br>#6aa8ff</div>
+    <div class="sw"><span class="chip" style="background:#e9edf3"></span>--fg<br>#e9edf3</div>
+    <div class="sw"><span class="chip" style="background:#a2adbd"></span>--fg-dim<br>#a2adbd</div>
+    <div class="sw"><span class="chip" style="background:#ffd35a"></span>--accent-warn<br>#ffd35a</div>
+    <div class="sw"><span class="chip" style="background:#ff7a90"></span>--accent-danger<br>#ff7a90</div>
+    <div class="sw"><span class="chip" style="background:#f6f7f9; border:1px solid #ddd"></span>--bg (light)<br>#f6f7f9</div>
+  </div>
+
+  <h3>字體 (font-family)</h3>
+  <div class="tokens">
+    <div><span>--ff-display:</span> "Space Grotesk", "Noto Sans TC", ui-sans-serif</div>
+    <div><span>--ff-body:</span> "IBM Plex Sans", "Noto Sans TC", system-ui</div>
+    <div><span>--ff-mono:</span> "JetBrains Mono", ui-monospace, Menlo</div>
+    <div><span>--ff-serif:</span> "DM Serif Display", "Noto Sans TC", Georgia</div>
+  </div>
+
+  <h3>圓角 / 陰影 / 間距</h3>
+  <div class="tokens">
+    <div><span>--radius:</span> 14px <span style="color:var(--fg-mute)">// 預設，可透過 Tweaks 0–28px</span></div>
+    <div><span>--radius-sm:</span> 8px</div>
+    <div><span>--radius-lg:</span> 22px</div>
+    <div><span>--shadow-card:</span> 0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -16px rgba(0,0,0,.6)</div>
+    <div><span>--spacing-base:</span> 4px <span style="color:var(--fg-mute)">// 8-point grid</span></div>
+  </div>
+
+  <h2>2. 頁面清單 & 路由</h2>
+  <table class="tbl">
+    <thead><tr><th>路由</th><th>名稱</th><th>權限</th><th>後端 Controller (建議)</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">/</td><td>Landing</td><td>Public</td><td>HomeController.Index</td></tr>
+      <tr><td class="mono">/services</td><td>服務介紹</td><td>Public</td><td>ServicesController.Index</td></tr>
+      <tr><td class="mono">/cases</td><td>病例展示</td><td>Public</td><td>CasesController.Index, Detail/{id}</td></tr>
+      <tr><td class="mono">/booking</td><td>預約諮詢</td><td>Public · CSRF token</td><td>BookingController.Create [POST]</td></tr>
+      <tr><td class="mono">/pricing</td><td>線上報價</td><td>Public</td><td>PricingController.Quote [POST]</td></tr>
+      <tr><td class="mono">/dashboard</td><td>診所 B2B 後台</td><td>Clinic role · JWT</td><td>Area=Clinic / Controllers</td></tr>
+      <tr><td class="mono">/about</td><td>關於我們</td><td>Public</td><td>HomeController.About</td></tr>
+      <tr><td class="mono">/auth</td><td>登入 / 註冊</td><td>Public</td><td>AccountController.Login/Register</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. 資料模型（MS SQL）</h2>
+  <p>以 EF Code-First 風格列出。所有資料表加 <code>CreatedAt</code>、<code>UpdatedAt</code>、<code>DeletedAt (soft delete)</code> 三欄。FK 加 <code>ON DELETE NO ACTION</code> 並由應用層管理。</p>
+
+<pre><span class="c">// Clinic (B2B 主體)</span>
+<span class="k">CREATE TABLE</span> Clinics (
+  Id          <span class="k">UNIQUEIDENTIFIER</span> <span class="k">PRIMARY KEY</span>,
+  Code        <span class="k">NVARCHAR</span>(16)  <span class="k">NOT NULL UNIQUE</span>,   <span class="c">-- e.g. CLN-2238</span>
+  Name        <span class="k">NVARCHAR</span>(200) <span class="k">NOT NULL</span>,
+  LicenseNo   <span class="k">NVARCHAR</span>(40),
+  LeadDoctor  <span class="k">NVARCHAR</span>(80),
+  Phone       <span class="k">NVARCHAR</span>(40),
+  Address     <span class="k">NVARCHAR</span>(300),
+  ApiKey      <span class="k">NVARCHAR</span>(64),
+  WebhookUrl  <span class="k">NVARCHAR</span>(300),
+  CreatedAt   <span class="k">DATETIME2 NOT NULL DEFAULT</span> <span class="n">SYSUTCDATETIME</span>(),
+  ...
+);
+
+<span class="c">// Patient — 匿名化，僅留必要欄位</span>
+<span class="k">CREATE TABLE</span> Patients (
+  Id         <span class="k">UNIQUEIDENTIFIER</span> <span class="k">PRIMARY KEY</span>,
+  Code       <span class="k">NVARCHAR</span>(16) <span class="k">NOT NULL UNIQUE</span>,   <span class="c">-- PT-3399</span>
+  ClinicId   <span class="k">UNIQUEIDENTIFIER FK</span> -> Clinics(Id),
+  Sex        <span class="k">CHAR</span>(1),    <span class="c">-- M / F / X</span>
+  BirthYear  <span class="k">INT</span>,
+  Notes      <span class="k">NVARCHAR</span>(<span class="n">MAX</span>),
+  ConsentDoc <span class="k">NVARCHAR</span>(300) <span class="c">-- blob ref</span>
+);
+
+<span class="c">// ScanFile — 口掃檔</span>
+<span class="k">CREATE TABLE</span> ScanFiles (
+  Id          <span class="k">UNIQUEIDENTIFIER</span> <span class="k">PRIMARY KEY</span>,
+  PatientId   <span class="k">UNIQUEIDENTIFIER FK</span>,
+  FileName    <span class="k">NVARCHAR</span>(300),
+  Format      <span class="k">NVARCHAR</span>(10),   <span class="c">-- STL / PLY / OBJ</span>
+  SizeBytes   <span class="k">BIGINT</span>,
+  BlobUri     <span class="k">NVARCHAR</span>(500),
+  Sha256      <span class="k">CHAR</span>(64),
+  MeshStatus  <span class="k">NVARCHAR</span>(20),   <span class="c">-- queued / validating / valid / failed</span>
+  Vertices    <span class="k">INT</span>,
+  ...
+);
+
+<span class="c">// Order — 製造訂單</span>
+<span class="k">CREATE TABLE</span> Orders (
+  Id           <span class="k">UNIQUEIDENTIFIER</span> <span class="k">PRIMARY KEY</span>,
+  Code         <span class="k">NVARCHAR</span>(16),  <span class="c">-- ORD-4421</span>
+  ClinicId     <span class="k">UNIQUEIDENTIFIER FK</span>,
+  PatientId    <span class="k">UNIQUEIDENTIFIER FK</span>,
+  Status       <span class="k">NVARCHAR</span>(20),   <span class="c">-- queue|print|ready|ship|done|cancel</span>
+  Subtotal     <span class="k">DECIMAL</span>(12,2),
+  Discount     <span class="k">DECIMAL</span>(12,2),
+  RushFee      <span class="k">DECIMAL</span>(12,2),
+  Total        <span class="k">DECIMAL</span>(12,2),
+  PlacedAt     <span class="k">DATETIME2</span>,
+  EtaAt        <span class="k">DATETIME2</span>,
+  ShippedAt    <span class="k">DATETIME2</span>,
+  PrinterId    <span class="k">NVARCHAR</span>(16)    <span class="c">-- e.g. P-05</span>
+);
+
+<span class="c">// OrderItem</span>
+<span class="k">CREATE TABLE</span> OrderItems (
+  Id        <span class="k">UNIQUEIDENTIFIER</span> <span class="k">PRIMARY KEY</span>,
+  OrderId   <span class="k">UNIQUEIDENTIFIER FK</span>,
+  Sku       <span class="k">NVARCHAR</span>(20),    <span class="c">-- ZR-MONO / GUIDE-V3 / LAB-PRO / TEMP / BITE / IMP-STR</span>
+  Qty       <span class="k">INT</span>,
+  UnitPrice <span class="k">DECIMAL</span>(12,2)
+);
+
+<span class="c">// Booking — 病患預約</span>
+<span class="k">CREATE TABLE</span> Bookings (
+  Id        <span class="k">UNIQUEIDENTIFIER</span> <span class="k">PRIMARY KEY</span>,
+  Code      <span class="k">NVARCHAR</span>(16),    <span class="c">-- 3DT-123456</span>
+  Type      <span class="k">NVARCHAR</span>(12),    <span class="c">-- first|followup|remote</span>
+  At        <span class="k">DATETIME2</span>,
+  ClinicId  <span class="k">UNIQUEIDENTIFIER FK</span>,
+  Name      <span class="k">NVARCHAR</span>(120),
+  Phone     <span class="k">NVARCHAR</span>(40),
+  Email     <span class="k">NVARCHAR</span>(200),
+  Notes     <span class="k">NVARCHAR</span>(<span class="n">MAX</span>),
+  Status    <span class="k">NVARCHAR</span>(20)     <span class="c">-- pending|confirmed|done|cancel</span>
+);
+</pre>
+
+  <h2>4. API 介面（REST · JSON）</h2>
+  <p>建議統一 <code>/api/v1/...</code> 前綴，回應為 <code>application/json; charset=utf-8</code>。錯誤回應使用 RFC 7807 problem+json。</p>
+
+  <h3>4.1 公開 API（無需登入）</h3>
+  <div class="api">
+    <div class="api-hd"><span class="verb v-post">POST</span><span class="path">/api/v1/bookings</span><span class="tag">公開</span></div>
+    <div class="api-bd">
+      <p>建立預約諮詢。需 reCAPTCHA token。</p>
+<pre><span class="k">Request</span>:
+{
+  "type": "first | followup | remote",
+  "atIso": "2026-06-12T10:30:00+08:00",
+  "clinicCode": "CLN-LK01",
+  "name": "王小明",
+  "phone": "0912345678",
+  "email": "u@ex.com",
+  "notes": "...",
+  "captcha": "..."
+}
+
+<span class="k">Response 201</span>:
+{ "code": "3DT-845210", "status": "pending", "smsEtaSec": 3600 }</pre>
+    </div>
+  </div>
+
+  <div class="api">
+    <div class="api-hd"><span class="verb v-post">POST</span><span class="path">/api/v1/pricing/quote</span><span class="tag">公開</span></div>
+    <div class="api-bd"><p>線上報價試算（不寫入 DB）。</p>
+<pre>{
+  "items": [{ "sku": "ZR-MONO", "qty": 2 }, { "sku": "GUIDE-V3", "qty": 1 }],
+  "rush": <span class="n">true</span>
+}
+<span class="k">-></span>
+{ "subtotal": 158400, "volumeDiscount": 11088, "rushFee": 22097,
+  "total": 169409, "currency": "TWD" }</pre>
+    </div>
+  </div>
+
+  <h3>4.2 診所後台（JWT bearer）</h3>
+  <div class="api"><div class="api-hd"><span class="verb v-get">GET</span><span class="path">/api/v1/clinic/orders</span><span class="tag req">JWT</span></div>
+    <div class="api-bd"><p>列出本診所所有訂單。支援 <code>?status=&from=&to=&page=</code> 篩選與分頁。</p></div></div>
+  <div class="api"><div class="api-hd"><span class="verb v-get">GET</span><span class="path">/api/v1/clinic/orders/{code}</span><span class="tag req">JWT</span></div>
+    <div class="api-bd"><p>取單一訂單，含 OrderItems、Patient、進度時間軸。</p></div></div>
+  <div class="api"><div class="api-hd"><span class="verb v-post">POST</span><span class="path">/api/v1/clinic/orders</span><span class="tag req">JWT</span></div>
+    <div class="api-bd"><p>建立新訂單。Body: <code>{ patientCode, items[], rush, scanFileIds[] }</code>。</p></div></div>
+  <div class="api"><div class="api-hd"><span class="verb v-post">POST</span><span class="path">/api/v1/clinic/scans</span><span class="tag req">JWT · multipart</span></div>
+    <div class="api-bd"><p>分塊上傳口掃檔。Header: <code>X-Patient-Code</code>。Chunk size ≤ 8MB。回傳 <code>fileId</code> 與校驗中的 sha256。</p></div></div>
+  <div class="api"><div class="api-hd"><span class="verb v-get">GET</span><span class="path">/api/v1/clinic/scans/{id}/preview</span><span class="tag req">JWT</span></div>
+    <div class="api-bd"><p>取得已簡化的 mesh 3D 預覽（glTF），用於診所端 viewer。</p></div></div>
+  <div class="api"><div class="api-hd"><span class="verb v-get">GET</span><span class="path">/api/v1/clinic/invoices</span><span class="tag req">JWT</span></div>
+    <div class="api-bd"><p>列發票，<code>?status=paid|due</code>，附 PDF 連結 (Azure SAS URL, 30 min)。</p></div></div>
+  <div class="api"><div class="api-hd"><span class="verb v-post">POST</span><span class="path">/api/v1/auth/login</span><span class="tag">公開</span></div>
+    <div class="api-bd"><p>使用 email + password 換取 JWT (HS256, 1h) + refresh token (httpOnly cookie)。</p></div></div>
+
+  <h3>4.3 Webhook（系統 → 診所 PMS）</h3>
+  <p>事件以 <code>POST</code> 推到診所設定的 Webhook URL，HMAC-SHA256 簽章在 <code>X-3DT-Signature</code>。</p>
+  <table class="tbl">
+    <thead><tr><th>事件</th><th>觸發點</th><th>payload key</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">order.created</td><td>訂單成立</td><td>order.code, order.total</td></tr>
+      <tr><td class="mono">order.printing</td><td>進入列印</td><td>order.code, printerId, etaAt</td></tr>
+      <tr><td class="mono">order.ready</td><td>列印完成</td><td>order.code</td></tr>
+      <tr><td class="mono">order.shipped</td><td>已出貨</td><td>order.code, trackingNo, carrier</td></tr>
+      <tr><td class="mono">scan.validated</td><td>口掃檔驗證通過 / 失敗</td><td>scan.id, status, errors[]</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. 元件與互動 (frontend)</h2>
+  <ul>
+    <li><b>Tooth3D</b> · <code>src/tooth3d.jsx</code> — CSS-3D 牙齒，含 ±20µm 等規格 callout，可拖曳旋轉。生產可改 three.js 加載真實 GLB。</li>
+    <li><b>BeforeAfter</b> · <code>src/ui.jsx</code> — 拖曳對比滑桿，<code>--clip</code> CSS variable 驅動，支援觸控。</li>
+    <li><b>Timeline</b> · <code>src/page-services.jsx</code> — 5 步驟，<code>active</code> state 可點擊切換，右側 illust 自動更新。</li>
+    <li><b>Calendar</b> · <code>src/page-booking.jsx</code> — 純前端月曆，可預約日由 props 注入；切換月份不重設 state。生產應接 <code>GET /api/v1/availability?month=</code>。</li>
+    <li><b>Calculator</b> · <code>src/page-calculator.jsx</code> — 折扣階梯：≥ NT$50k → 4%，≥ NT$100k → 7%；急件 +15%。所有規則拉至 <code>/api/v1/pricing/quote</code>，前端勿硬寫。</li>
+    <li><b>Upload zone</b> · <code>src/page-dashboard.jsx</code> — drag & drop, 預設多檔。生產應分塊 PUT 並顯示真實 progress；驗證 mesh 是否水密 (manifold)。</li>
+  </ul>
+
+  <h2>6. 安全 / 合規待辦</h2>
+  <ol>
+    <li>所有上傳檔伺服器端再次驗證副檔名與 magic number；拒 macro-enabled / 可執行格式。</li>
+    <li>口掃檔加密 at rest（AES-256），KMS 控管金鑰；blob URI 用 SAS / pre-signed，有效期 ≤ 30 分。</li>
+    <li>PII（病患姓名、生日、電話）僅存 vault；DB 只存 patientCode。</li>
+    <li>稽核日誌：所有對 ScanFiles / Orders 的讀取記錄 actor、IP、時間，保留 7 年。</li>
+    <li>CSRF：POST 端點以 antiforgery token 保護；診所 API 以 JWT + 同源檢查並行。</li>
+    <li>Rate limit：公開 booking POST 5 req / min / IP；登入 10 req / 5 min。</li>
+  </ol>
+
+  <h2>7. 環境設定</h2>
+<pre><span class="c">// appsettings.json (.NET 6)</span>
+{
+  "ConnectionStrings": {
+    "Default": "Server=...;Database=ThreeDTeeth;Authentication=Active Directory Default;Encrypt=true;"
+  },
+  "Blob": { "Account": "threedteeth", "Container": "scans" },
+  "Jwt":  { "Issuer": "3dteeth.com.tw", "Audience": "clinic", "Secret": "...", "TtlMin": 60 },
+  "Pricing": { "VolumeT1": 50000, "VolumeT2": 100000, "RushSurcharge": 0.15 },
+  "Sms":  { "Provider": "Mitake", "Key": "..." }
+}</pre>
+
+  <h2>8. 已知開放問題</h2>
+  <ul>
+    <li>真實 3D viewer：原型用 CSS 3D。生產建議 three.js + 後端先用 <code>meshoptimizer</code> 簡化到 50k 三角形以下，再以 KTX2 紋理傳輸。</li>
+    <li>多時區：目前所有時間以台北 (UTC+8) 處理，未來海外擴張需引入使用者時區。</li>
+    <li>支付串接：報價單下載目前是 mock；生產需與綠界 / NewebPay 對接。</li>
+    <li>SSO：診所端建議支援 LINE Login 與 Microsoft Entra ID（醫院常見）。</li>
+  </ul>
+
+  <div class="callout"><b>Contact:</b> 工程實作有問題請洽 <code>tech@3dteeth.com.tw</code>。設計檔在 <a href="3Dteeth.html">3Dteeth.html</a>，附 Tweaks 面板可即時切換 dark/light、Hero 版型、語言。</div>
+</main>
+</body>
+</html>
