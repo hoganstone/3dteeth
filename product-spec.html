@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>3Dteeth — 產品規格書 v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-2: #f4f7f9;
+  --bg-3: #eaf3f1;
+  --line: rgba(15,20,30,0.1);
+  --fg: #0c1320;
+  --fg-dim: #4b5566;
+  --fg-mute: #7b8597;
+  --accent: #00bfa0;
+  --accent-2: #2563eb;
+  --accent-warn: #d97706;
+  --accent-danger: #dc2626;
+  --ff-display: "Space Grotesk","Noto Sans TC",system-ui;
+  --ff-body: "IBM Plex Sans","Noto Sans TC",system-ui;
+  --ff-mono: "JetBrains Mono",ui-monospace,Menlo;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-size:15px;line-height:1.65;}
+.wrap{max-width:1020px;margin:0 auto;padding:56px 32px 120px;}
+
+/* Typography */
+h1,h2,h3,h4{font-family:var(--ff-display);letter-spacing:-0.02em;line-height:1.18;margin:0;}
+h1{font-size:48px;}
+h2{font-size:30px;margin-top:64px;padding-top:28px;border-top:2px solid var(--accent);padding-bottom:6px;color:var(--fg);}
+h3{font-size:19px;margin-top:32px;margin-bottom:10px;color:var(--fg);}
+h4{font-size:14px;font-family:var(--ff-mono);text-transform:uppercase;letter-spacing:0.09em;color:var(--fg-mute);margin-top:18px;margin-bottom:6px;}
+p,ul,ol{margin:10px 0;}
+ul,ol{padding-left:22px;}
+li{margin:5px 0;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* Special inline styles */
+.eyebrow{font-family:var(--ff-mono);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:500;}
+code{font-family:var(--ff-mono);font-size:0.87em;background:var(--bg-2);padding:2px 6px;border-radius:4px;color:var(--fg);}
+.mono{font-family:var(--ff-mono);}
+
+/* Meta block */
+.meta-grid{display:grid;grid-template-columns:180px 1fr;gap:8px 24px;font-size:13.5px;padding:22px 0 18px;border-bottom:1px solid var(--line);margin-top:28px;}
+.meta-grid b{color:var(--fg-mute);font-weight:500;font-family:var(--ff-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.07em;align-self:start;padding-top:1px;}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px;}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{background:var(--bg-2);font-weight:600;font-size:11.5px;font-family:var(--ff-mono);text-transform:uppercase;letter-spacing:0.07em;color:var(--fg-mute);}
+tr:last-child td{border-bottom:none;}
+
+/* Cards */
+.card-grid{display:grid;gap:16px;margin-top:16px;}
+.card-grid.g2{grid-template-columns:repeat(2,1fr);}
+.card-grid.g3{grid-template-columns:repeat(3,1fr);}
+.card{background:var(--bg-2);border-radius:14px;padding:22px 24px;border:1px solid var(--line);}
+.card h4{margin-top:0;}
+.card .price{font-family:var(--ff-mono);font-size:22px;color:var(--accent);font-weight:600;margin:6px 0 4px;}
+.card .price-unit{font-size:12px;color:var(--fg-mute);}
+
+/* Spec row */
+.spec-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+.spec-row:last-child{border-bottom:none;}
+.spec-row .lbl{color:var(--fg-dim);}
+.spec-row .val{font-family:var(--ff-mono);font-weight:500;color:var(--accent);}
+
+/* Callout */
+.callout{border-left:3px solid var(--accent);background:var(--bg-3);padding:14px 18px;border-radius:8px;margin:18px 0;font-size:14px;}
+.callout.warn{border-color:var(--accent-warn);background:#fef9f0;}
+.callout.info{border-color:var(--accent-2);background:#eff6ff;}
+
+/* Badge / pill */
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-family:var(--ff-mono);font-size:11.5px;font-weight:500;}
+.badge.green{background:#d1faf3;color:#007a64;}
+.badge.blue{background:#dbeafe;color:#1d4ed8;}
+.badge.amber{background:#fef3c7;color:#92400e;}
+.badge.red{background:#fee2e2;color:#991b1b;}
+
+/* Step list */
+.steps{list-style:none;padding:0;margin:16px 0;counter-reset:step;}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);counter-increment:step;}
+.steps li:last-child{border-bottom:none;}
+.steps li::before{content:counter(step);font-family:var(--ff-mono);font-size:13px;font-weight:600;color:var(--accent);background:var(--bg-3);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;}
+.steps li .step-body h4{margin:0 0 3px;font-family:var(--ff-body);font-size:14.5px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--fg);}
+.steps li .step-body p{margin:0;font-size:13.5px;color:var(--fg-dim);}
+.steps li .step-body .step-meta{display:flex;gap:12px;margin-top:6px;}
+.steps li .step-body .step-meta span{font-family:var(--ff-mono);font-size:11.5px;color:var(--accent);}
+
+/* Persona box */
+.persona{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:18px;background:var(--bg-2);border-radius:14px;border:1px solid var(--line);}
+.persona .avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-family:var(--ff-display);font-weight:600;}
+
+/* Cover header */
+.cover{padding:48px 0 40px;border-bottom:1px solid var(--line);margin-bottom:0;}
+.cover .tagline{font-size:20px;color:var(--fg-dim);margin-top:12px;max-width:760px;line-height:1.55;}
+
+/* ToC */
+.toc{background:var(--bg-2);border-radius:14px;padding:22px 28px;margin-top:36px;border:1px solid var(--line);}
+.toc h4{margin-top:0;margin-bottom:12px;}
+.toc ol{margin:0;padding-left:20px;}
+.toc li{margin:4px 0;}
+
+/* Print */
+@media print{
+  h2{page-break-before:always;}
+  .toc,header{page-break-after:avoid;}
+}
+
+/* Responsive */
+@media(max-width:700px){
+  h1{font-size:32px;}
+  .card-grid.g2,.card-grid.g3{grid-template-columns:1fr;}
+  .meta-grid{grid-template-columns:1fr;}
+  .persona{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="eyebrow">// 產品規格書 · Product Specification · v1.0 · 2026-05-25</div>
+    <h1 style="margin-top:12px;">3Dteeth</h1>
+    <p class="tagline">數位植牙 · 口掃驅動 · 3D 列印製造平台<br>
+    <span style="font-size:16px;opacity:0.7;">Digital Implant &amp; 3D-Printing Manufacturing Platform</span></p>
+  </div>
+
+  <div class="meta-grid">
+    <b>文件版本</b><span>v1.0 · 2026-05-25</span>
+    <b>撰稿</b><span>產品團隊 / 3Dteeth</span>
+    <b>適用對象</b><span>產品經理、業務、設計師、工程師、法規人員</span>
+    <b>機密等級</b><span>公司內部（Internal Confidential）</span>
+    <b>聯絡</b><span>tech@3dteeth.com.tw · +886 2 8521-0099</span>
+  </div>
+
+  <!-- ToC -->
+  <div class="toc">
+    <h4>目錄 Table of Contents</h4>
+    <ol>
+      <li><a href="#s1">產品概述</a></li>
+      <li><a href="#s2">目標用戶與使用情境</a></li>
+      <li><a href="#s3">功能清單 (Feature List)</a></li>
+      <li><a href="#s4">服務項目與定價</a></li>
+      <li><a href="#s5">製程流程與 SLA</a></li>
+      <li><a href="#s6">技術規格</a></li>
+      <li><a href="#s7">平台功能規格</a></li>
+      <li><a href="#s8">合規與認證</a></li>
+      <li><a href="#s9">支援的語言與地區</a></li>
+      <li><a href="#s10">已知限制與開發路線</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. 產品概述 -->
+  <h2 id="s1">1. 產品概述</h2>
+  <p>3Dteeth 是台灣首家同時獲得 <strong>FDA QSR 820</strong> 與 <strong>ISO 13485 : 2016</strong> 雙認證的牙科 3D 列印製造服務平台，提供從口腔掃描到植牙完工的端到端數位工作流。</p>
+  <p>平台服務兩類主要用戶：<strong>病患</strong>（B2C 諮詢預約）與<strong>合作診所 / 牙技所</strong>（B2B 訂單管理與製造委外），以 <strong>72 小時</strong> 完成從口掃到主結構交件的目標交期。</p>
+
+  <div class="callout">
+    <strong>核心價值主張：</strong> 精準度 ±20µm、ISO 13485 / FDA 認證材料、AI 輔助治療計畫、72 小時主結構交件。服務全台 320 家合作診所，累積交付 18,400 顆植牙（2019–2026）。
+  </div>
+
+  <h3>核心數據一覽</h3>
+  <table>
+    <thead><tr><th>指標</th><th>數值</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>列印精準度</td><td class="mono">±20 µm</td><td>ISO 4287 量測標準</td></tr>
+      <tr><td>平均工時</td><td class="mono">72 小時</td><td>口掃上傳至主結構完工</td></tr>
+      <tr><td>合作診所</td><td class="mono">320+</td><td>台灣全島，持續成長中</td></tr>
+      <tr><td>累計植牙</td><td class="mono">18,400 顆</td><td>2019 年成立至今（2026）</td></tr>
+      <tr><td>手術時間縮短</td><td class="mono">90 min → 22 min</td><td>搭配手術導板，實際測量值</td></tr>
+      <tr><td>AI 計畫準確率</td><td class="mono">98.4 %</td><td>Implant-AI v4.2 信心分數中位數</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 2. 目標用戶 -->
+  <h2 id="s2">2. 目標用戶與使用情境</h2>
+
+  <h3>2.1 用戶角色 (Personas)</h3>
+  <div class="card-grid g2" style="margin-top:16px;">
+    <div class="persona">
+      <div class="avatar" style="background:#d1faf3;color:#007a64;">患</div>
+      <div>
+        <h4 style="margin:0 0 4px;font-size:15px;text-transform:none;letter-spacing:0;color:var(--fg);">病患 — 王小明，52 歲</h4>
+        <p style="font-size:13.5px;margin:0;color:var(--fg-dim);">需要植牙，擔心療程時間長、費用不透明。希望能在線上了解流程、預約諮詢，並追蹤進度。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <span class="badge green">首次諮詢</span>
+          <span class="badge blue">費用試算</span>
+          <span class="badge amber">病例參考</span>
+        </div>
+      </div>
+    </div>
+    <div class="persona">
+      <div class="avatar" style="background:#dbeafe;color:#1d4ed8;">醫</div>
+      <div>
+        <h4 style="margin:0 0 4px;font-size:15px;text-transform:none;letter-spacing:0;color:var(--fg);">牙科醫師 — 林醫師，診所院長</h4>
+        <p style="font-size:13.5px;margin:0;color:var(--fg-dim);">每月委外 20–50 件製造訂單，需要快速上傳口掃、追蹤訂單狀態、下載發票，並希望 API 整合 PMS。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <span class="badge blue">B2B 後台</span>
+          <span class="badge green">口掃上傳</span>
+          <span class="badge green">訂單追蹤</span>
+        </div>
+      </div>
+    </div>
+    <div class="persona">
+      <div class="avatar" style="background:#fef3c7;color:#92400e;">技</div>
+      <div>
+        <h4 style="margin:0 0 4px;font-size:15px;text-transform:none;letter-spacing:0;color:var(--fg);">牙技所技師 — 陳技師</h4>
+        <p style="font-size:13.5px;margin:0;color:var(--fg-dim);">批量委外工作模製作，使用 3Shape / Exocad 開放格式，需要快速批次報價與出貨確認。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <span class="badge amber">批量訂單</span>
+          <span class="badge blue">API 整合</span>
+        </div>
+      </div>
+    </div>
+    <div class="persona">
+      <div class="avatar" style="background:#fee2e2;color:#991b1b;">管</div>
+      <div>
+        <h4 style="margin:0 0 4px;font-size:15px;text-transform:none;letter-spacing:0;color:var(--fg);">系統管理員 — 3Dteeth 內部</h4>
+        <p style="font-size:13.5px;margin:0;color:var(--fg-dim);">管理診所帳號、監控生產排程、維護 Webhook 設定、稽核日誌。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <span class="badge red">Admin</span>
+          <span class="badge amber">稽核</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>2.2 主要使用情境 (Key Use Cases)</h3>
+  <table>
+    <thead><tr><th>情境</th><th>角色</th><th>關鍵功能</th></tr></thead>
+    <tbody>
+      <tr><td>線上了解療程，預約首次諮詢</td><td>病患</td><td>Landing → 流程說明 → 月曆預約 → SMS 確認</td></tr>
+      <tr><td>費用試算後下載報價單</td><td>病患 / 診所</td><td>線上報價計算器 → PDF 下載</td></tr>
+      <tr><td>觀看植牙前後病例</td><td>病患</td><td>病例展示 + 拖曳對比滑桿</td></tr>
+      <tr><td>上傳口掃檔並建立製造訂單</td><td>診所</td><td>拖曳上傳（STL/PLY/OBJ）→ 選品項 → 確認下單</td></tr>
+      <tr><td>即時追蹤訂單生產進度</td><td>診所</td><td>Dashboard 訂單列表 + 狀態時間軸</td></tr>
+      <tr><td>下載電子發票 PDF</td><td>診所</td><td>發票清單 → SAS URL 下載（30 min 有效）</td></tr>
+      <tr><td>PMS 系統接收訂單狀態推播</td><td>診所 IT</td><td>Webhook + HMAC-SHA256 簽章驗證</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 3. 功能清單 -->
+  <h2 id="s3">3. 功能清單 (Feature List)</h2>
+
+  <h3>3.1 公開前台 (B2C)</h3>
+  <table>
+    <thead><tr><th>功能模組</th><th>功能說明</th><th>狀態</th></tr></thead>
+    <tbody>
+      <tr><td>首頁 Landing</td><td>Hero 三款版型（分割 / 全出血 / 影片）、統計數字動態計數器、流程預覽、產品線卡片、即時列印機狀態、病例對比、CTA</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>服務介紹頁</td><td>5 步驟互動時間軸、步驟插圖、技術規格卡片（6 項）</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>病例展示頁</td><td>前後拖曳對比滑桿 (BeforeAfter)、病患資料匿名顯示</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>預約諮詢頁</td><td>純前端月曆、時段選取、諮詢類型（首次 / 回診 / 遠距）、表單送出 + SMS 確認</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>線上報價計算器</td><td>6 品項 + 數量步進器 + 量產折扣 + 急件加成，即時計算；PDF 報價單下載</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>關於我們頁</td><td>公司簡介、認證徽章、創辦人資訊</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>多語系切換</td><td>繁中 / 英文，所有頁面即時切換，字串集中管理</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>深色 / 淺色主題</td><td>CSS variables 驅動，Tweaks 面板即時切換</td><td><span class="badge green">完成</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 診所 B2B 後台 (Clinic Portal)</h3>
+  <table>
+    <thead><tr><th>功能模組</th><th>功能說明</th><th>狀態</th></tr></thead>
+    <tbody>
+      <tr><td>登入 / 註冊</td><td>Email + 密碼、SSO（LINE Login / Microsoft Entra ID），診所帳號與病患帳號分離</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>總覽 Dashboard</td><td>今日進度卡（進行中 / 排隊 / 列印中 / 可取貨 / 已出貨），近期訂單快覽</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>訂單追蹤</td><td>訂單列表（狀態篩選 / 日期範圍 / 分頁）、單筆詳情（OrderItems + 進度時間軸）</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>口掃檔上傳</td><td>Drag &amp; Drop，支援 .STL / .PLY / .OBJ，最大 200MB / 檔，分塊上傳，SHA-256 校驗，Mesh 水密驗證</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>病患檔案</td><td>匿名病患清單（patientCode），關聯訂單與口掃記錄，電子同意書連結</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>發票與付款</td><td>發票列表（已付 / 待付）、PDF Azure SAS URL 下載（30 分鐘有效）</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>診所設定</td><td>Webhook URL 設定、ApiKey 管理、通知偏好</td><td><span class="badge green">完成</span></td></tr>
+      <tr><td>3D Viewer（預覽）</td><td>簡化 mesh glTF 預覽（原型：CSS-3D；生產：three.js）</td><td><span class="badge amber">生產待接</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- 4. 服務項目與定價 -->
+  <h2 id="s4">4. 服務項目與定價</h2>
+
+  <h3>4.1 產品線</h3>
+  <div class="card-grid g3">
+    <div class="card">
+      <div class="eyebrow">ZR-MONO</div>
+      <h3 style="margin-top:6px;">全鋯一體式植牙</h3>
+      <p style="font-size:13.5px;color:var(--fg-dim);margin:6px 0 12px;">從基台到牙冠以單塊鋯打磨，無黏接面，咬合力測試 1,200N 認證。</p>
+      <div class="price">NT$ 22,000</div>
+      <div class="price-unit">/ 件（含基台）</div>
+      <div style="margin-top:14px;">
+        <div class="spec-row"><span class="lbl">精度</span><span class="val">±20 µm</span></div>
+        <div class="spec-row"><span class="lbl">材料</span><span class="val">ZrO₂</span></div>
+        <div class="spec-row"><span class="lbl">保固</span><span class="val">5 年</span></div>
+        <div class="spec-row"><span class="lbl">咬合力</span><span class="val">1,200 N</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">GUIDE-V3</div>
+      <h3 style="margin-top:6px;">手術導板</h3>
+      <p style="font-size:13.5px;color:var(--fg-dim);margin:6px 0 12px;">Class IIa 生物相容樹脂，誤差 ±50µm，可重複高壓蒸氣消毒（134°C）。</p>
+      <div class="price">NT$ 6,500</div>
+      <div class="price-unit">/ 件（含金屬套筒）</div>
+      <div style="margin-top:14px;">
+        <div class="spec-row"><span class="lbl">精度</span><span class="val">±50 µm</span></div>
+        <div class="spec-row"><span class="lbl">殺菌</span><span class="val">134°C autoclave</span></div>
+        <div class="spec-row"><span class="lbl">合規</span><span class="val">Class IIa</span></div>
+        <div class="spec-row"><span class="lbl">材料</span><span class="val">生物相容樹脂</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">LAB-PRO</div>
+      <h3 style="margin-top:6px;">石膏級工作模</h3>
+      <p style="font-size:13.5px;color:var(--fg-dim);margin:6px 0 12px;">兼容 3Shape / Exocad / Medit 開放格式，72 件批量 6 小時完工。</p>
+      <div class="price">NT$ 2,400</div>
+      <div class="price-unit">/ 件（上下顎一組）</div>
+      <div style="margin-top:14px;">
+        <div class="spec-row"><span class="lbl">批量</span><span class="val">72 件 / 批</span></div>
+        <div class="spec-row"><span class="lbl">工時</span><span class="val">6 小時</span></div>
+        <div class="spec-row"><span class="lbl">格式</span><span class="val">STL / PLY / OBJ</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">TEMP</div>
+      <h3 style="margin-top:6px;">臨時假牙</h3>
+      <p style="font-size:13.5px;color:var(--fg-dim);margin:6px 0 12px;">光固化樹脂，適合植入等待期過渡使用。</p>
+      <div class="price">NT$ 3,800</div>
+      <div class="price-unit">/ 件</div>
+      <div style="margin-top:14px;">
+        <div class="spec-row"><span class="lbl">材料</span><span class="val">光固化樹脂</span></div>
+        <div class="spec-row"><span class="lbl">用途</span><span class="val">等待期過渡</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">BITE</div>
+      <h3 style="margin-top:6px;">咬合板</h3>
+      <p style="font-size:13.5px;color:var(--fg-dim);margin:6px 0 12px;">夜間使用透明咬合板，防止磨牙損傷植牙。</p>
+      <div class="price">NT$ 5,200</div>
+      <div class="price-unit">/ 件</div>
+      <div style="margin-top:14px;">
+        <div class="spec-row"><span class="lbl">類型</span><span class="val">透明 Nightguard</span></div>
+        <div class="spec-row"><span class="lbl">使用時間</span><span class="val">夜間</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">IMP-STR</div>
+      <h3 style="margin-top:6px;">植體 (Straumann SLA)</h3>
+      <p style="font-size:13.5px;color:var(--fg-dim);margin:6px 0 12px;">鈦合金植體，Ø4.1×10mm，SLA 表面處理促進骨整合。</p>
+      <div class="price">NT$ 36,000</div>
+      <div class="price-unit">/ 顆</div>
+      <div style="margin-top:14px;">
+        <div class="spec-row"><span class="lbl">材料</span><span class="val">Ti-6Al-4V</span></div>
+        <div class="spec-row"><span class="lbl">規格</span><span class="val">Ø4.1 × 10 mm</span></div>
+        <div class="spec-row"><span class="lbl">表面</span><span class="val">SLA（微粗化）</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>4.2 定價規則</h3>
+  <table>
+    <thead><tr><th>規則</th><th>條件</th><th>加減幅</th></tr></thead>
+    <tbody>
+      <tr><td>量產折扣 Tier 1</td><td>單次小計 ≥ NT$ 50,000</td><td class="mono" style="color:var(--accent);">−4 %</td></tr>
+      <tr><td>量產折扣 Tier 2</td><td>單次小計 ≥ NT$ 100,000</td><td class="mono" style="color:var(--accent);">−7 %</td></tr>
+      <tr><td>急件加成 Rush</td><td>勾選急件，48 小時內出貨</td><td class="mono" style="color:var(--accent-warn);">+15 %</td></tr>
+      <tr><td>合約客戶</td><td>每月 20+ 件簽約</td><td class="mono" style="color:var(--accent);">12–18 % 階梯折扣</td></tr>
+      <tr><td>含運費</td><td>台灣本島</td><td>已含</td></tr>
+      <tr><td>有效期</td><td>報價單自產出起</td><td>30 天</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>注意：</strong> 以上報價為製造費，不含手術費、診所自費項目。稅額另計（5% 營業稅）。
+  </div>
+
+  <!-- 5. 製程流程 -->
+  <h2 id="s5">5. 製程流程與 SLA</h2>
+
+  <ul class="steps">
+    <li>
+      <div class="step-body">
+        <h4>口腔 3D 數位掃描</h4>
+        <p>無感 10 分鐘口內掃描，取代傳統印模。掃描資料即時上傳雲端 CAD，支援 TRIOS 5 Pod / Medit / 3Shape / Exocad 匯出格式。</p>
+        <div class="step-meta">
+          <span>~10 min</span>
+          <span>TRIOS 5 POD · 16,000 pts/s</span>
+          <span>輸出：OBJ + 紋理</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>AI 治療計畫</h4>
+        <p>Implant-AI v4.2 演算法在 8 分鐘內生成手術導板與最終假體建議，信心分數中位數 98.4%，每案由 2 位工程師複核。</p>
+        <div class="step-meta">
+          <span>~8 min</span>
+          <span>AI 信心 98.4%</span>
+          <span>人工複核：2 位 / 案</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>高精度 3D 列印</h4>
+        <p>雙波長 LCD 樹脂列印（385nm + 405nm），層厚 25µm，UV 後固化（405nm · 60°C · 氮氣環境 20 分鐘）。每件以雷射雕刻批號（QR · 90×90µm），可追溯到具體機台。</p>
+        <div class="step-meta">
+          <span>6–12 h</span>
+          <span>精度 ±20 µm</span>
+          <span>材料：ZrO₂ / Resin IIa</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>微創植入手術</h4>
+        <p>搭配 GUIDE-V3 手術導板，手術時間從傳統 90 分鐘降至 22 分鐘，局部麻醉，出血量減少 60%（臨床數據）。</p>
+        <div class="step-meta">
+          <span>~22 min</span>
+          <span>導板精度 ±50 µm</span>
+          <span>局部麻醉</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>假體裝戴與長期追蹤</h4>
+        <p>終身電子病歷、5 年假體保固、App 推播保養提醒（D0、W6、M6、Y1、Y5）、X 光影像雲端歸檔。</p>
+        <div class="step-meta">
+          <span>終身追蹤</span>
+          <span>保固：5 年</span>
+          <span>回診：6 / 12 mo</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <h3>5.1 服務等級協議 (SLA)</h3>
+  <table>
+    <thead><tr><th>指標</th><th>標準工期</th><th>急件工期</th></tr></thead>
+    <tbody>
+      <tr><td>主結構（ZR-MONO / GUIDE）交件</td><td>72 小時</td><td>48 小時（+15%）</td></tr>
+      <tr><td>工作模（LAB-PRO，批量 72 件）</td><td>6 小時</td><td>不適用</td></tr>
+      <tr><td>口掃檔 Mesh 驗證通知</td><td>30 分鐘內</td><td>同上</td></tr>
+      <tr><td>預約諮詢 SMS 確認</td><td>1 小時內</td><td>同上</td></tr>
+      <tr><td>平台可用率</td><td colspan="2">99.5% / 月（計畫維護除外）</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 6. 技術規格 -->
+  <h2 id="s6">6. 技術規格</h2>
+
+  <h3>6.1 列印設備規格</h3>
+  <table>
+    <thead><tr><th>參數</th><th>規格</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>列印技術</td><td class="mono">雙波長 LCD</td><td>385nm + 405nm，兼容醫療樹脂與牙模樹脂</td></tr>
+      <tr><td>層厚</td><td class="mono">25 µm（預設）/ 50 µm（急件）</td><td>最大 100 µm 可選</td></tr>
+      <tr><td>建構容積</td><td class="mono">192 × 120 × 200 mm</td><td>單批最多 72 件牙模</td></tr>
+      <tr><td>後固化</td><td class="mono">UV 405nm · 60°C · 20 min</td><td>氮氣環境，防氧化</td></tr>
+      <tr><td>批號雷射雕刻</td><td class="mono">QR Code · 90 × 90 µm</td><td>每件可追溯到具體機台 (P-01~P-08)</td></tr>
+      <tr><td>林口廠列印機台數</td><td class="mono">8 台</td><td>Origin 25µm × 2、Asiga MAX 2 × 2、Form 3B+ × 2 等</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 支援的口掃格式</h3>
+  <div class="card-grid g3" style="margin-top:12px;">
+    <div class="card" style="text-align:center;">
+      <div class="eyebrow">.STL</div>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--fg-dim);">Standard Tessellation Language<br>最廣泛支援格式</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="eyebrow">.PLY</div>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--fg-dim);">Polygon File Format<br>含紋理色彩資訊</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="eyebrow">.OBJ</div>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--fg-dim);">Wavefront OBJ<br>含 MTL 材質描述</p>
+    </div>
+  </div>
+  <p style="color:var(--fg-dim);font-size:13.5px;margin-top:10px;">相容裝置：3Shape TRIOS、Medit i700、Exocad、TRIOS 5 Pod</p>
+
+  <h3>6.3 技術堆疊</h3>
+  <table>
+    <thead><tr><th>層次</th><th>技術</th></tr></thead>
+    <tbody>
+      <tr><td>前端（原型）</td><td>HTML5 · CSS3 · React 18</td></tr>
+      <tr><td>前端（生產選項）</td><td>Razor / Blazor / React + Web API</td></tr>
+      <tr><td>後端</td><td>C# · ASP.NET Core 6 或 ASP.NET MVC 5 (.NET Framework 4.8)</td></tr>
+      <tr><td>ORM</td><td>Entity Framework（Code-First）</td></tr>
+      <tr><td>資料庫</td><td>MS SQL Server 2019+</td></tr>
+      <tr><td>檔案儲存</td><td>Azure Blob Storage（最大 200MB / 檔，AES-256 加密）</td></tr>
+      <tr><td>認證</td><td>JWT HS256（1h）+ Refresh Token（httpOnly Cookie）</td></tr>
+      <tr><td>瀏覽器支援</td><td>Chrome 110+ · Safari 16+ · Edge 110+ · iOS Safari 16+</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 7. 平台功能規格 -->
+  <h2 id="s7">7. 平台功能規格</h2>
+
+  <h3>7.1 頁面與路由</h3>
+  <table>
+    <thead><tr><th>路由</th><th>頁面名稱</th><th>權限</th><th>後端（建議）</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">/</td><td>首頁 Landing</td><td>公開</td><td><code>HomeController.Index</code></td></tr>
+      <tr><td class="mono">/services</td><td>服務介紹</td><td>公開</td><td><code>ServicesController.Index</code></td></tr>
+      <tr><td class="mono">/cases</td><td>病例展示</td><td>公開</td><td><code>CasesController.Index, Detail/{id}</code></td></tr>
+      <tr><td class="mono">/booking</td><td>預約諮詢</td><td>公開 · CSRF</td><td><code>BookingController.Create [POST]</code></td></tr>
+      <tr><td class="mono">/pricing</td><td>線上報價</td><td>公開</td><td><code>PricingController.Quote [POST]</code></td></tr>
+      <tr><td class="mono">/dashboard</td><td>診所 B2B 後台</td><td>Clinic role · JWT</td><td><code>Area=Clinic</code></td></tr>
+      <tr><td class="mono">/about</td><td>關於我們</td><td>公開</td><td><code>HomeController.About</code></td></tr>
+      <tr><td class="mono">/auth</td><td>登入 / 註冊</td><td>公開</td><td><code>AccountController.Login/Register</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 API 端點摘要</h3>
+  <div class="callout info">前綴統一 <code>/api/v1/...</code>，回應格式 <code>application/json; charset=utf-8</code>。錯誤遵循 RFC 7807 problem+json。</div>
+
+  <table>
+    <thead><tr><th>Method</th><th>路徑</th><th>說明</th><th>權限</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">POST</td><td class="mono">/api/v1/bookings</td><td>建立預約（需 reCAPTCHA）</td><td><span class="badge green">公開</span></td></tr>
+      <tr><td class="mono">POST</td><td class="mono">/api/v1/pricing/quote</td><td>線上報價試算（不寫入 DB）</td><td><span class="badge green">公開</span></td></tr>
+      <tr><td class="mono">GET</td><td class="mono">/api/v1/clinic/orders</td><td>列出本診所訂單，支援篩選 / 分頁</td><td><span class="badge blue">JWT</span></td></tr>
+      <tr><td class="mono">GET</td><td class="mono">/api/v1/clinic/orders/{code}</td><td>單筆訂單詳情，含 items + 時間軸</td><td><span class="badge blue">JWT</span></td></tr>
+      <tr><td class="mono">POST</td><td class="mono">/api/v1/clinic/orders</td><td>建立製造訂單</td><td><span class="badge blue">JWT</span></td></tr>
+      <tr><td class="mono">POST</td><td class="mono">/api/v1/clinic/scans</td><td>分塊上傳口掃檔（multipart，chunk ≤ 8MB）</td><td><span class="badge blue">JWT · multipart</span></td></tr>
+      <tr><td class="mono">GET</td><td class="mono">/api/v1/clinic/scans/{id}/preview</td><td>取簡化 mesh glTF 預覽</td><td><span class="badge blue">JWT</span></td></tr>
+      <tr><td class="mono">GET</td><td class="mono">/api/v1/clinic/invoices</td><td>發票列表，含 PDF SAS URL</td><td><span class="badge blue">JWT</span></td></tr>
+      <tr><td class="mono">POST</td><td class="mono">/api/v1/auth/login</td><td>Email + password → JWT (1h) + refresh token</td><td><span class="badge green">公開</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.3 Webhook 事件</h3>
+  <p>以 <code>POST</code> 推送至診所設定的 Webhook URL，<code>X-3DT-Signature</code> header 含 HMAC-SHA256 簽章。</p>
+  <table>
+    <thead><tr><th>事件名稱</th><th>觸發時機</th><th>主要 Payload 欄位</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">order.created</td><td>訂單成立</td><td><code>order.code</code>, <code>order.total</code></td></tr>
+      <tr><td class="mono">order.printing</td><td>進入列印排程</td><td><code>order.code</code>, <code>printerId</code>, <code>etaAt</code></td></tr>
+      <tr><td class="mono">order.ready</td><td>列印完成，待出貨</td><td><code>order.code</code></td></tr>
+      <tr><td class="mono">order.shipped</td><td>已出貨</td><td><code>order.code</code>, <code>trackingNo</code>, <code>carrier</code></td></tr>
+      <tr><td class="mono">scan.validated</td><td>口掃檔驗證通過 / 失敗</td><td><code>scan.id</code>, <code>status</code>, <code>errors[]</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- 8. 合規與認證 -->
+  <h2 id="s8">8. 合規與認證</h2>
+
+  <div class="card-grid g2">
+    <div class="card">
+      <h4>製造認證</h4>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px;">
+        <li><strong>ISO 13485 : 2016</strong> — 醫療器材品質管理系統</li>
+        <li><strong>FDA QSR 820</strong> — 美國食品藥物管理局品質系統規定</li>
+        <li><strong>TFDA 製造字 第 005623 號</strong> — 台灣衛福部食藥署</li>
+        <li><strong>CE Class IIa</strong> — 歐盟醫療器材認證（手術導板 / 樹脂）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>資訊安全與隱私</h4>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px;">
+        <li><strong>HIPAA</strong> — 美國健康資訊保護法</li>
+        <li><strong>個人資料保護法</strong> — 台灣</li>
+        <li>口掃檔 AES-256 at-rest 加密，KMS 金鑰管理</li>
+        <li>PII 存入 Vault，DB 僅存 <code>patientCode</code></li>
+        <li>稽核日誌保留 <strong>7 年</strong>（讀取 / 寫入記錄 actor + IP + time）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>傳輸與存取安全</h4>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px;">
+        <li>CSRF：POST 端點 antiforgery token</li>
+        <li>Blob URI 使用 SAS / Pre-signed URL（有效 ≤ 30 min）</li>
+        <li>Rate limit：公開 booking 5 req / min / IP；登入 10 req / 5 min</li>
+        <li>Webhook 簽章：HMAC-SHA256</li>
+        <li>JWT HS256，存取 token 1h，refresh token httpOnly Cookie</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>上傳檔案驗證</h4>
+      <ul style="margin:0;padding-left:18px;font-size:13.5px;">
+        <li>伺服器端驗證副檔名 + magic number</li>
+        <li>拒絕 macro-enabled / 可執行格式</li>
+        <li>Mesh 水密（manifold）驗證</li>
+        <li>SHA-256 完整性校驗</li>
+        <li>單檔最大 200 MB，分塊 ≤ 8 MB</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. 語言與地區 -->
+  <h2 id="s9">9. 支援的語言與地區</h2>
+  <table>
+    <thead><tr><th>語言</th><th>代碼</th><th>狀態</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>繁體中文</td><td class="mono">zh-Hant</td><td><span class="badge green">主要語言</span></td><td>所有頁面完整支援</td></tr>
+      <tr><td>英文</td><td class="mono">en-US</td><td><span class="badge green">完整</span></td><td>所有頁面完整支援</td></tr>
+      <tr><td>簡體中文</td><td class="mono">zh-Hans</td><td><span class="badge amber">規劃中</span></td><td>海外診所擴張需求</td></tr>
+      <tr><td>日文</td><td class="mono">ja-JP</td><td><span class="badge amber">規劃中</span></td><td>日本市場評估中</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--fg-dim);font-size:13.5px;">所有字串集中管理於 <code>src/i18n.jsx</code>，頁面無硬寫文字，可即時切換語言。</p>
+
+  <!-- 10. 已知限制與路線圖 -->
+  <h2 id="s10">10. 已知限制與開發路線</h2>
+
+  <h3>10.1 目前已知限制</h3>
+  <table>
+    <thead><tr><th>項目</th><th>現況</th><th>建議方向</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>3D Viewer</td>
+        <td>原型使用 CSS 3D 動畫</td>
+        <td>生產導入 three.js + 後端以 <code>meshoptimizer</code> 簡化至 50k 三角形，KTX2 紋理傳輸</td>
+      </tr>
+      <tr>
+        <td>時區處理</td>
+        <td>目前以台北 (UTC+8) 統一處理</td>
+        <td>海外擴張時引入用戶時區；後端 UTC 存儲，前端轉換</td>
+      </tr>
+      <tr>
+        <td>支付串接</td>
+        <td>PDF 報價單下載為 mock，未串金流</td>
+        <td>對接綠界 / NewebPay（台灣）；海外視需求評估 Stripe</td>
+      </tr>
+      <tr>
+        <td>SSO</td>
+        <td>UI 已規劃，未完整實作</td>
+        <td>優先 LINE Login（C 端）+ Microsoft Entra ID（醫院診所）</td>
+      </tr>
+      <tr>
+        <td>多時間可用性查詢</td>
+        <td>月曆為純前端 mock</td>
+        <td>生產應接 <code>GET /api/v1/availability?month=</code>，依診所實際排班</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>10.2 產品路線圖（規劃中）</h3>
+  <table>
+    <thead><tr><th>功能</th><th>預計時程</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>three.js 真實 3D Viewer</td><td>2026 Q3</td><td>生產環境取代 CSS 3D，支援 GLB 旋轉 / 量測</td></tr>
+      <tr><td>LINE Login SSO</td><td>2026 Q3</td><td>病患端優先</td></tr>
+      <tr><td>Microsoft Entra ID SSO</td><td>2026 Q3</td><td>診所 / 醫院 IT 整合</td></tr>
+      <tr><td>綠界金流串接</td><td>2026 Q3</td><td>線上報價轉訂單直接付款</td></tr>
+      <tr><td>行動 App（iOS / Android）</td><td>2026 Q4</td><td>病患追蹤、保養提醒推播</td></tr>
+      <tr><td>簡體中文 / 日文</td><td>2026 Q4</td><td>海外市場評估</td></tr>
+      <tr><td>AI 診斷圖像報告</td><td>2027 Q1</td><td>X 光 AI 分析，整合病歷系統</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:40px;">
+    <strong>工程交付文件：</strong> 詳細資料模型、API 請求/回應格式、設計 token、元件規格，請參閱 <a href="handoff.html">handoff.html — 工程交付文件</a>。<br>
+    <strong>聯絡：</strong> tech@3dteeth.com.tw · service@3dteeth.com.tw · +886 2 8521-0099<br>
+    地址：新北市林口區文化三路一段 6 號
+  </div>
+
+  <div style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--fg-mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <span>3Dteeth 產品規格書 v1.0 · 2026-05-25</span>
+    <span>TFDA 製造字 第 005623 號 · ISO 13485 : 2016 · FDA QSR 820</span>
+  </div>
+
+</main>
+</body>
+</html>
